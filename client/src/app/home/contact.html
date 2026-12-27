@@ -78,9 +78,9 @@
             @if (status() === 'failed') {
               <span class="error">{{ error() }}</span> Your message is still here.
               <button type="button" (click)="openEmailApp()">Send it by email instead</button>
-            } @else if (status() === 'sending') {
+            } @else if (status() === 'sending' && usesApi()) {
               This can take up to a minute if the server was asleep.
-            } @else if (!api.available()) {
+            } @else if (!canSend()) {
               Your email app opens with the message filled in.
             }
           </p>

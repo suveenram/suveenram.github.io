@@ -2,10 +2,11 @@ import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@a
 import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { ApiError, ApiService } from '../core/api.service';
 import { portfolio } from '../core/content';
+import { InboxService } from '../core/inbox.service';
 
 type Status = 'idle' | 'sending' | 'sent' | 'failed';
 
-/** Laid out like a check. Sends through the .NET API, or opens the visitor's email app when there is none. */
+/** Laid out like a check. Sends through Web3Forms or the .NET API, or opens the visitor's email app. */
 @Component({
   selector: 'app-contact',
   imports: [ReactiveFormsModule],
@@ -14,7 +15,10 @@ type Status = 'idle' | 'sending' | 'sent' | 'failed';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class Contact {
-  protected readonly api = inject(ApiService);
+  private readonly inbox = inject(InboxService);
+  private readonly api = inject(ApiService);
+  protected readonly canSend = computed(() => this.inbox.available() || this.api.available());
+  protected readonly usesApi = computed(() => !this.inbox.available() && this.api.available());
   protected readonly profile = portfolio.profile;
   protected readonly status = signal<Status>('idle');
   protected readonly error = signal('');
@@ -36,7 +40,7 @@ export class Contact {
 
   protected readonly action = computed(() => {
     if (this.status() === 'sending') return 'Sending';
-    return this.api.available() ? 'Send message' : 'Open in email app';
+    return this.canSend() ? 'Send message' : 'Open in email app';
   });
 
   protected invalid(field: 'name' | 'email' | 'message'): boolean {
@@ -52,14 +56,14 @@ export class Contact {
       return;
     }
 
-    if (!this.api.available()) {
+    if (!this.canSend()) {
       this.openEmailApp();
       return;
     }
 
     this.status.set('sending');
     try {
-      await this.api.sendMessage(this.form.getRawValue());
+      await (this.usesApi() ? this.api : this.inbox).sendMessage(this.form.getRawValue());
       this.status.set('sent');
       this.form.reset();
       this.tried.set(false);

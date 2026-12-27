@@ -2,11 +2,36 @@
   <aside>
     <h2>Take a copy</h2>
     @for (file of data.profile.resumes; track file.file) {
-      <a class="file" [href]="file.file" download>
+      <div class="file">
         <strong>{{ file.label }}</strong>
         <span class="soft">{{ file.detail }}</span>
-      </a>
+        <p>
+          <a
+            class="button quiet"
+            [href]="file.file"
+            target="_blank"
+            rel="noopener"
+            [attr.aria-label]="'View ' + file.label"
+            (click)="inbox.resume('opened', file.label)"
+            >View</a
+          >
+          <a
+            class="button"
+            [href]="file.file"
+            download
+            [attr.aria-label]="'Download ' + file.label"
+            (click)="download(file.label)"
+            >Download</a
+          >
+        </p>
+      </div>
     }
+    <p class="taken" role="status">
+      @if (taken()) {
+        {{ taken() }} is on its way to your downloads. If your browser holds it back, choose View and save it from there.
+        <a routerLink="/" fragment="contact">Hiring? Write to me</a>
+      }
+    </p>
   </aside>
 
   <article class="torn">
@@ -16,6 +41,7 @@
       <ul>
         <li>{{ data.profile.location }}</li>
         <li><a [href]="'mailto:' + data.profile.email">{{ data.profile.email }}</a></li>
+        <li><a href="https://suveenram.github.io">suveenram.github.io</a></li>
         <li><a [href]="data.profile.linkedin">linkedin.com/in/suveenram</a></li>
         <li><a [href]="data.profile.github">github.com/suveenram</a></li>
       </ul>

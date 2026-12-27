@@ -21,25 +21,38 @@ aside h2 {
 
 .file {
   display: grid;
-  padding: 0.85rem 1.1rem;
+  padding: 0.95rem 1.1rem 1.1rem;
   border: 1.5px solid var(--ink);
   border-radius: 3px;
   line-height: 1.35;
-  text-decoration: none;
-  transition: background 0.15s, color 0.15s;
-}
-
-.file:hover {
-  background: var(--ink);
-  color: var(--page);
-}
-
-.file:hover .soft {
-  color: inherit;
 }
 
 .file span {
   font-size: 0.92rem;
+}
+
+.file p {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 0.8rem;
+}
+
+.file .button {
+  flex: 1 1 auto;
+  min-height: 2.75rem;
+  padding: 0.35rem 0.8rem;
+}
+
+.taken {
+  font-size: 0.95rem;
+  line-height: 1.45;
+}
+
+.taken a {
+  display: block;
+  margin-top: 0.5rem;
+  font-weight: 600;
 }
 
 article {
@@ -163,11 +176,18 @@ dt {
     grid-template-columns: 1fr 1fr;
   }
 
-  aside h2 {
+  aside h2,
+  .taken {
     grid-column: 1 / -1;
   }
 
   dl div {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 34rem) {
+  aside {
     grid-template-columns: minmax(0, 1fr);
   }
 }

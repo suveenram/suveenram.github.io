@@ -1,6 +1,6 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
 
-/** Report load time before and after tuning. The 30% comes from the résumé. */
+/** Report load time before and after tuning. The 30% comes from the resume. */
 @Component({
   selector: 'app-load-time',
   template: `

@@ -1,6 +1,6 @@
 # Put the portfolio online
 
-You will end up with **https://suveenram.github.io**, a public link for LinkedIn, Naukri, your résumé or anywhere else.
+You will end up with **https://suveenram.github.io**, a public link for LinkedIn, Naukri, your resume or anywhere else.
 
 GitHub Pages is free, but it can only serve files. It can't run .NET. So there are two parts:
 
@@ -129,7 +129,7 @@ Almost all the text is in **`shared/portfolio.json`**. Edit it, commit and push.
 | Text, projects, jobs, skills | `shared/portfolio.json` |
 | Show your phone number on the page | `phone` in `shared/portfolio.json` |
 | Add a link to verify your certificate | `url` under `certifications` in `shared/portfolio.json` |
-| Résumé PDFs | Replace the files in `client/public/files`, keeping the same names |
+| Resume PDFs | Replace the files in `client/public/files`, keeping the same names |
 | Colors and fonts | The top of `client/src/styles.css` |
 | Picture shown when the link is shared | `client/public/og-image.png`, 1200 by 630 pixels |
 | Your own domain | `siteUrl` in `client/src/app/core/content.ts`, the links in `client/src/index.html`, and `Cors:AllowedOrigins` in `api/appsettings.json` |

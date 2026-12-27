@@ -12,12 +12,12 @@
     "summary": "Full stack .NET developer with more than three years of experience designing, building, deploying and supporting enterprise web applications in C#, ASP.NET Core MVC, ASP.NET Web API, Entity Framework Core and SQL Server. My strongest domain is US payroll and finance: California wage rules, federal and state tax, pre-tax and post-tax deductions, ACH payments and banking API integrations. I’m a Claude Certified Architect (Foundations). I build generative and agentic AI solutions on .NET, and automate finance work with Power Automate, Azure AI and Dynamics 365 Business Central.",
     "resumes": [
       {
-        "label": "Detailed résumé",
+        "label": "Detailed resume",
         "detail": "PDF, 3 pages",
         "file": "files/Suveen_Ram_Full_Stack_DotNet_Developer_Resume.pdf"
       },
       {
-        "label": "One-page résumé",
+        "label": "One-page resume",
         "detail": "PDF, 1 page",
         "file": "files/Suveen_Ram_DotNet_Developer_Resume_One_Page.pdf"
       }
@@ -350,7 +350,7 @@
           "text": "One run plans the search, looks across several sources, merges duplicates, scores each profile and writes up its reasoning. Every step is recorded."
         },
         {
-          "title": "Résumé screening and matching",
+          "title": "Resume screening and matching",
           "text": "Candidates are scored against the job’s skills, experience and location, with strengths and gaps in plain language."
         },
         {

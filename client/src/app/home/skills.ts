@@ -1,7 +1,7 @@
 import { ChangeDetectionStrategy, Component, computed, signal } from '@angular/core';
 import { portfolio } from '../core/content';
 
-/** Every skill on the résumé. Choosing a project shows which ones it used. */
+/** Every skill on the resume. Choosing a project shows which ones it used. */
 @Component({
   selector: 'app-skills',
   template: `

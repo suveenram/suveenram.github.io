@@ -14,7 +14,7 @@ import { ThemeService } from '../core/theme.service';
           @for (link of links; track link.fragment) {
             <a routerLink="/" [fragment]="link.fragment" (click)="open.set(false)">{{ link.name }}</a>
           }
-          <a routerLink="/resume" (click)="open.set(false)">Résumé</a>
+          <a routerLink="/resume" (click)="open.set(false)">Resume</a>
         </nav>
 
         <button

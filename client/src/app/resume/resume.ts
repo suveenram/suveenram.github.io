@@ -17,8 +17,8 @@ export class Resume {
 
   constructor() {
     inject(SeoService).set({
-      title: 'Résumé, Suveen Ram',
-      description: 'Résumé of Suveen Ram, full stack .NET developer in Chennai. Read it here or download the PDF.',
+      title: 'Resume, Suveen Ram',
+      description: 'Resume of Suveen Ram, full stack .NET developer in Chennai. Read it here or download the PDF.',
       path: '/resume/',
     });
   }

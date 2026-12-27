@@ -17,7 +17,7 @@ import { DEFAULT_WEEK, Timecard } from './timecard';
         <p class="intro">{{ profile.intro }}</p>
         <div class="actions">
           <a class="button" routerLink="/" fragment="work">See the work</a>
-          <a class="button quiet" routerLink="/resume">View résumé</a>
+          <a class="button quiet" routerLink="/resume">View resume</a>
         </div>
       </div>
 

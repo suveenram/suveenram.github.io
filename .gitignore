@@ -1,0 +1,15 @@
+# Node and Angular
+node_modules/
+dist/
+.angular/
+
+# .NET
+bin/
+obj/
+*.user
+.vs/
+api/wwwroot/
+
+# Secrets
+appsettings.*.local.json
+.env

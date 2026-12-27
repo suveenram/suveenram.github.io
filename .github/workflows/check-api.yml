@@ -1,0 +1,29 @@
+name: Check API
+
+on:
+  push:
+    branches: [main]
+    paths: ['api/**', 'shared/**', 'scripts/**', '.github/workflows/check-api.yml']
+  pull_request:
+    paths: ['api/**', 'shared/**', 'scripts/**']
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-dotnet@v6
+        with:
+          dotnet-version: 10.0.x
+
+      - run: dotnet build api -c Release
+
+      - name: Run the pay cases against the API
+        run: |
+          dotnet run --project api -c Release --no-build --urls http://localhost:5080 &
+          curl --retry 20 --retry-delay 1 --retry-connrefused -sSf http://localhost:5080/health
+          node scripts/check-api.mjs http://localhost:5080

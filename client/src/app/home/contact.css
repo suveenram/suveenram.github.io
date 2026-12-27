@@ -1,0 +1,173 @@
+.section {
+  display: grid;
+  grid-template-columns: minmax(0, 0.72fr) minmax(0, 1.28fr);
+  gap: clamp(2.5rem, 6vw, 6rem);
+  align-items: center;
+  padding-top: 1rem;
+}
+
+.words {
+  display: grid;
+  gap: 1.3rem;
+}
+
+.words ul {
+  display: grid;
+  gap: 0.5rem;
+  font-size: 1.12rem;
+  font-weight: 600;
+}
+
+.words li button,
+.end p button {
+  padding: 0.3rem 0.6rem;
+  border: 0;
+  background: none;
+  font-size: 0.95rem;
+  font-weight: 550;
+  color: var(--violet);
+  text-decoration: underline;
+  text-underline-offset: 0.22em;
+}
+
+/* Safety-paper tint: fine waves that would break up on a photocopier. */
+.check {
+  --wave: color-mix(in srgb, var(--teal) 14%, transparent);
+  position: relative;
+  min-height: 27rem;
+  display: grid;
+  padding: clamp(1.6rem, 3.4vw, 3rem);
+  background:
+    repeating-radial-gradient(circle at 12% 130%, transparent 0 7px, var(--wave) 7px 8px),
+    repeating-radial-gradient(circle at 92% -40%, transparent 0 7px, var(--wave) 7px 8px), var(--sheet);
+  box-shadow: var(--shadow);
+}
+
+form,
+.sent {
+  align-self: center;
+}
+
+form {
+  display: grid;
+  gap: 0.5rem;
+}
+
+.line {
+  display: grid;
+  grid-template-columns: 6rem minmax(0, 1fr);
+  align-items: baseline;
+}
+
+label {
+  font-weight: 600;
+}
+
+input,
+textarea {
+  width: 100%;
+  padding: 0.55rem 0.7rem;
+  border: 0;
+  border-bottom: 1.5px solid var(--ink);
+  border-radius: 0;
+  background: color-mix(in srgb, var(--sheet) 88%, transparent);
+  font-size: 1.12rem;
+}
+
+textarea {
+  display: block;
+  resize: vertical;
+  min-height: 8.6rem;
+  line-height: 2.1rem;
+  background: repeating-linear-gradient(
+      transparent 0 calc(2.1rem - 1px),
+      var(--line) calc(2.1rem - 1px) 2.1rem
+    )
+    local 0 0.55rem,
+    color-mix(in srgb, var(--sheet) 88%, transparent);
+}
+
+::placeholder {
+  color: var(--ink-soft);
+  opacity: 0.75;
+}
+
+[aria-invalid='true'] {
+  border-bottom-color: var(--rose);
+}
+
+.error {
+  color: var(--rose);
+  font-weight: 550;
+}
+
+.line .error {
+  grid-column: 2;
+  min-height: 1.5rem;
+  font-size: 0.92rem;
+}
+
+.trap {
+  position: absolute;
+  left: -200vw;
+}
+
+.end {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1.2rem;
+  padding-left: 6rem;
+}
+
+.end p {
+  max-width: 26rem;
+  padding: 0.2rem 0.5rem;
+  background: var(--sheet);
+  font-size: 0.92rem;
+  line-height: 1.4;
+}
+
+.end p button {
+  padding-inline: 0;
+}
+
+.end p:empty {
+  padding: 0;
+}
+
+.end .button {
+  flex: none;
+}
+
+.sent {
+  display: grid;
+  justify-items: start;
+  gap: 1rem;
+  padding: 1.5rem;
+  background: var(--sheet);
+}
+
+.sent h3 {
+  font-size: 2.2rem;
+}
+
+@media (max-width: 56rem) {
+  .section {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .line {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .line .error {
+    grid-column: 1;
+  }
+
+  .end {
+    flex-direction: column-reverse;
+    align-items: stretch;
+    padding-left: 0;
+  }
+}

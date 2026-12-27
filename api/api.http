@@ -1,0 +1,22 @@
+@host = http://localhost:5080
+
+### Is it running?
+GET {{host}}/health
+
+### Everything on the site
+GET {{host}}/api/portfolio
+
+### One project
+GET {{host}}/api/projects/talentpilot
+
+### A week with a 13-hour Friday: expect 1449.00 gross
+POST {{host}}/api/payroll/california
+Content-Type: application/json
+
+{ "hourlyRate": 28, "hours": [8, 8, 10.5, 8, 13, 0, 0], "missedMeals": [] }
+
+### Contact form
+POST {{host}}/api/contact
+Content-Type: application/json
+
+{ "name": "Test visitor", "email": "visitor@example.com", "message": "Hello, this is a test message." }

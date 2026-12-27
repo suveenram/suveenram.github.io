@@ -1,0 +1,73 @@
+<section class="block" aria-labelledby="pay-run-title">
+  <div class="wrap">
+    <div class="intro">
+      <h2 id="pay-run-title">{{ embedded() ? 'One pay run, step by step' : 'What happens before payday' }}</h2>
+      <p>
+        A US pay run has seven steps. Each depends on the one before it, and I’ve worked on all of them. Pick a step to
+        see what I built.
+      </p>
+    </div>
+
+    <div class="run">
+      <div
+        class="steps"
+        role="tablist"
+        aria-label="Steps of a pay run"
+        aria-orientation="vertical"
+        (keydown)="onKey($event)"
+      >
+        @for (s of stages; track s.id; let i = $index) {
+          <button
+            type="button"
+            role="tab"
+            aria-controls="stage-panel"
+            [id]="'stage-' + s.id"
+            [attr.aria-selected]="index() === i"
+            [tabindex]="index() === i ? 0 : -1"
+            [class.done]="i < index()"
+            (click)="select(i)"
+          >
+            <span class="num" aria-hidden="true">{{ i + 1 }}</span>
+            {{ s.name }}
+          </button>
+        }
+      </div>
+
+      <div class="panel" id="stage-panel" role="tabpanel" [attr.aria-labelledby]="'stage-' + stage().id" tabindex="0">
+        <div class="text">
+          <h3>{{ stage().title }}</h3>
+          <p>{{ stage().text }}</p>
+          @if (next(); as following) {
+            <button type="button" class="next" (click)="select(index() + 1)">Next: {{ following.name }}</button>
+          } @else {
+            <button type="button" class="next" (click)="select(0)">Start again from hours</button>
+          }
+        </div>
+
+        <div class="paper">
+          @for (s of [stage()]; track s.id) {
+            <div class="feed num">
+              <h4>{{ s.sheet.title }}</h4>
+              <dl>
+                @for (row of s.sheet.rows; track row.label) {
+                  <div>
+                    <dt>{{ row.label }}</dt>
+                    <dd>{{ row.value }}</dd>
+                  </div>
+                }
+              </dl>
+              <p>{{ s.sheet.note }}</p>
+            </div>
+          }
+        </div>
+      </div>
+    </div>
+
+    @if (!embedded()) {
+      <div class="more">
+        <p>{{ project.short }}</p>
+        <a class="button light" [routerLink]="['/work', project.slug]">Read the payroll case study</a>
+      </div>
+    }
+  </div>
+</section>

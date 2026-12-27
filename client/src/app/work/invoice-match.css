@@ -1,0 +1,262 @@
+:host {
+  display: block;
+}
+
+.cases {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.cases button {
+  min-height: 2.75rem;
+  padding: 0.35rem 1.05rem;
+  border: 1.5px solid var(--line);
+  border-radius: 3px;
+  background: none;
+  font-weight: 550;
+  transition: border-color 0.15s, background 0.15s, color 0.15s;
+}
+
+.cases button:hover {
+  border-color: var(--ink);
+}
+
+.cases button[aria-pressed='true'] {
+  border-color: var(--ink);
+  background: var(--ink);
+  color: var(--page);
+}
+
+/* One sheet, perforated down the middle: the supplier's invoice, and what it becomes. */
+.spread {
+  position: relative;
+  margin-top: 1.3rem;
+  background: var(--sheet);
+  box-shadow: var(--shadow);
+}
+
+.spread::before {
+  content: '';
+  position: absolute;
+  z-index: 1;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 0.7rem;
+  translate: -50% 0;
+  background: radial-gradient(circle, var(--page) 0.2rem, transparent 0.23rem) 50% 0 / 100% 0.95rem;
+}
+
+.row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+}
+
+.row > div {
+  padding: 0.7rem clamp(1.1rem, 2.6vw, 2.2rem);
+}
+
+.head > div {
+  padding-top: 1.5rem;
+  padding-bottom: 1rem;
+}
+
+h4 {
+  margin: 0;
+  font-size: 1.15rem;
+  font-weight: 700;
+  font-stretch: 112%;
+}
+
+.head p {
+  margin-top: 0.15rem;
+  font-size: 0.95rem;
+  line-height: 1.4;
+}
+
+.line {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 1rem;
+}
+
+.row p {
+  line-height: 1.35;
+}
+
+.row p b {
+  display: block;
+  font-weight: 650;
+}
+
+.row p span {
+  font-size: 0.95rem;
+}
+
+li:nth-child(odd) .booked {
+  background: var(--sheet-bar);
+}
+
+.booked p {
+  animation: print 0.28s steps(8, end) calc(var(--i) * 80ms) both;
+}
+
+@keyframes print {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+i {
+  display: inline-block;
+  width: 0.7rem;
+  height: 0.7rem;
+  margin-right: 0.55rem;
+}
+
+.teal {
+  background: var(--teal);
+}
+.violet {
+  background: var(--violet);
+}
+.rose {
+  background: var(--rose);
+}
+.hole {
+  border: 1.5px solid var(--ink-soft);
+  border-radius: 50%;
+}
+
+.foot > div {
+  margin-inline: 0;
+  padding-block: 1rem 1.4rem;
+  border-top: 1.5px solid var(--ink);
+}
+
+.foot b {
+  font-weight: 650;
+}
+
+.stamp {
+  position: absolute;
+  left: 75%;
+  top: 50%;
+  translate: -50% -50%;
+  rotate: -7deg;
+  padding: 0.5rem 1.3rem 0.6rem;
+  border: 3px solid var(--rose);
+  color: var(--rose);
+  font-family: var(--display);
+  font-size: clamp(1.4rem, 3vw, 2.4rem);
+  font-weight: 750;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+  white-space: nowrap;
+  animation: stamp 0.22s cubic-bezier(0.2, 0.9, 0.3, 1) both;
+}
+
+@keyframes stamp {
+  from {
+    scale: 1.5;
+    opacity: 0;
+  }
+}
+
+.mail {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem 2rem;
+  min-height: 5.6rem;
+  padding: 1.1rem clamp(1.1rem, 2.6vw, 2.2rem);
+  background: var(--block);
+  color: var(--block-ink);
+}
+
+.mail p {
+  max-width: 48rem;
+  line-height: 1.45;
+}
+
+.mail b {
+  display: block;
+  font-weight: 650;
+}
+
+.mail button {
+  flex: none;
+  min-height: 2.9rem;
+  padding: 0.4rem 1.2rem;
+  border: 1.5px solid var(--block-ink);
+  border-radius: 3px;
+  background: var(--block-ink);
+  color: #1b2350;
+  font-weight: 650;
+  transition: background 0.15s, border-color 0.15s;
+}
+
+.mail button:hover {
+  background: #43e6cb;
+  border-color: #43e6cb;
+}
+
+.mail button:focus-visible {
+  outline-color: #43e6cb;
+}
+
+@media (max-width: 48rem) {
+  .spread::before {
+    display: none;
+  }
+
+  .row {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .head > div + div {
+    padding-top: 0;
+  }
+
+  li .line {
+    padding-bottom: 0.35rem;
+  }
+
+  li .booked {
+    padding-top: 0.35rem;
+    padding-bottom: 0.85rem;
+  }
+
+  li:nth-child(odd) .line {
+    background: var(--sheet-bar);
+  }
+
+  .stopped .booked {
+    padding-block: 0.2rem;
+  }
+
+  .foot > div + div {
+    padding-top: 0;
+    border-top: 0;
+  }
+
+  .stamp {
+    left: auto;
+    right: 1.1rem;
+    top: auto;
+    bottom: 0.9rem;
+    translate: none;
+    padding: 0.25rem 0.8rem 0.35rem;
+    font-size: 1.15rem;
+  }
+
+  .mail {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}

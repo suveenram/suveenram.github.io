@@ -1,0 +1,126 @@
+.intro {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  gap: 1.3rem clamp(2rem, 6vw, 6rem);
+  align-items: end;
+  margin-bottom: clamp(2rem, 4vw, 3.4rem);
+}
+
+.invoices .button {
+  margin-top: 1.8rem;
+}
+
+.agent {
+  margin-top: var(--section);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 0.92fr);
+  gap: clamp(2.5rem, 6vw, 6rem);
+  align-items: center;
+}
+
+.words {
+  display: grid;
+  justify-items: start;
+  gap: 1.3rem;
+}
+
+.lead {
+  font-size: 1.15rem;
+  line-height: 1.55;
+}
+
+.words .button {
+  margin-top: 0.6rem;
+}
+
+.pair {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+  margin-top: var(--section);
+  border-top: 1.5px solid var(--ink);
+}
+
+.pair article {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1.4rem;
+  padding-block: clamp(2rem, 4vw, 3.5rem) 0.5rem;
+}
+
+.pair article:first-child {
+  padding-right: clamp(2rem, 6vw, 6rem);
+}
+
+.pair article + article {
+  padding-left: clamp(2rem, 5vw, 5rem);
+  border-left: 1.5px solid var(--ink);
+}
+
+.pair h2 {
+  font-size: clamp(1.9rem, 3.1vw, 2.75rem);
+}
+
+.pair app-load-time {
+  width: 100%;
+  margin-block: 0.4rem;
+}
+
+.pair .button {
+  margin-top: auto;
+}
+
+.ledger {
+  margin-top: var(--section);
+}
+
+.ledger ul {
+  margin-top: 1.4rem;
+}
+
+.ledger li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.7fr) minmax(0, 1fr);
+  gap: 0.4rem clamp(1.5rem, 4vw, 4rem);
+  padding: 1.35rem 1.4rem;
+}
+
+.ledger li:nth-child(odd) {
+  background: var(--bar);
+}
+
+.ledger h4 {
+  margin: 0;
+  font-size: 1.1rem;
+  font-weight: 700;
+  line-height: 1.35;
+}
+
+.ledger span {
+  font-size: 0.95rem;
+  line-height: 1.5;
+}
+
+@media (max-width: 56rem) {
+  .intro,
+  .agent,
+  .pair,
+  .ledger li {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .pair article:first-child {
+    padding: 2rem 0 3rem;
+  }
+
+  .pair article + article {
+    padding-left: 0;
+    border-left: 0;
+    border-top: 1.5px solid var(--ink);
+  }
+
+  .ledger li {
+    margin-inline: calc(var(--gutter) * -1);
+    padding-inline: var(--gutter);
+  }
+}

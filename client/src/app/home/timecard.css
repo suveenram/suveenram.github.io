@@ -1,0 +1,372 @@
+:host {
+  display: block;
+}
+
+.card {
+  /* Thin enough for the printed rosette to show through, like safety paper. */
+  background: color-mix(in srgb, var(--sheet) 84%, transparent);
+  padding: clamp(1.4rem, 2.4vw, 2.1rem) clamp(1.1rem, 2.4vw, 2.1rem) clamp(1.3rem, 2.2vw, 1.9rem)
+    clamp(1.5rem, 3vw, 2.6rem);
+}
+
+.lift {
+  box-shadow: 0 30px 50px -22px rgb(27 35 80 / 0.38);
+}
+
+.top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 1rem;
+}
+
+h2 {
+  font-size: clamp(1.4rem, 2vw, 1.7rem);
+}
+
+.top p {
+  margin-top: 0.3rem;
+  font-size: 0.95rem;
+  line-height: 1.4;
+}
+
+.rate {
+  flex: none;
+  display: grid;
+  justify-items: end;
+  font-size: 0.82rem;
+  color: var(--ink-soft);
+}
+
+.rate .field {
+  display: flex;
+  align-items: baseline;
+  font-size: 1.35rem;
+  font-weight: 650;
+  color: var(--ink);
+  border-bottom: 1.5px solid var(--ink);
+}
+
+.rate input {
+  width: 4.2ch;
+  min-width: 4.4rem;
+  padding: 0.1rem 0;
+  border: 0;
+  background: transparent;
+  text-align: right;
+  appearance: textfield;
+  -moz-appearance: textfield;
+}
+
+.rate input::-webkit-inner-spin-button {
+  display: none;
+}
+
+.chart {
+  --chart: 11.5rem;
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  height: var(--chart);
+  margin-top: 1.4rem;
+  margin-right: 2.1rem;
+  border-bottom: 1.5px solid var(--ink);
+}
+
+.mark {
+  position: absolute;
+  inset-inline: 0 -2.1rem;
+  bottom: calc(var(--at) / 16 * 100%);
+  border-top: 1px dashed var(--line);
+  pointer-events: none;
+}
+
+.mark b {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  font-size: 0.75rem;
+  font-weight: 500;
+  font-stretch: 88%;
+  color: var(--ink-soft);
+  line-height: 1.3;
+}
+
+.column {
+  position: relative;
+  height: 100%;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  cursor: ns-resize;
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.column.active {
+  background: linear-gradient(to top, var(--sheet-bar), transparent);
+}
+
+.bar {
+  position: relative;
+  width: min(58%, 2.6rem);
+  height: calc(var(--h) / 16 * 100%);
+  display: flex;
+  flex-direction: column;
+  min-height: 2px;
+  background: var(--line);
+}
+
+.bar i {
+  flex: 0 0 0;
+  min-height: 0;
+}
+
+.teal {
+  background: var(--teal);
+}
+.violet {
+  background: var(--violet);
+}
+.rose {
+  background: var(--rose);
+}
+
+.handle {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  width: 2.75rem;
+  height: 2.5rem;
+  translate: -50% -50%;
+  touch-action: none;
+}
+
+.handle::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 1.5rem;
+  height: 0.5rem;
+  translate: -50% -50%;
+  border: 1.5px solid var(--ink);
+  border-radius: 2px;
+  background: var(--sheet);
+  transition: background 0.15s;
+}
+
+.column:hover .handle::after,
+.column.active .handle::after {
+  background: var(--ink);
+}
+
+.labels,
+.meals {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  margin-right: 2.1rem;
+  text-align: center;
+}
+
+.labels {
+  margin-top: 0.5rem;
+  font-size: 0.85rem;
+  font-stretch: 92%;
+  line-height: 1.25;
+  color: var(--ink-soft);
+}
+
+.labels b {
+  display: block;
+  font-size: 1.05rem;
+  font-weight: 650;
+  color: var(--ink);
+}
+
+.meals {
+  margin-top: 0.35rem;
+}
+
+.meals button {
+  display: grid;
+  place-items: center;
+  height: 2.1rem;
+  padding: 0;
+  border: 0;
+  background: none;
+}
+
+.meals span {
+  width: 0.95rem;
+  height: 0.95rem;
+  border: 1.5px dashed var(--ink-soft);
+  border-radius: 50%;
+}
+
+.meals button:hover:not([disabled]) span {
+  border-style: solid;
+  border-color: var(--ink);
+}
+
+.meals button[aria-pressed='true'] span {
+  border: 1.5px solid var(--ink);
+  background: var(--page);
+  box-shadow: inset 1px 2px 3px rgb(0 0 0 / 0.35);
+}
+
+.meals button[disabled] {
+  cursor: default;
+}
+
+.meals button[disabled] span {
+  opacity: 0.3;
+}
+
+.hint {
+  font-size: 0.85rem;
+  line-height: 1.3;
+}
+
+table {
+  width: 100%;
+  margin-top: 1.1rem;
+  border-collapse: collapse;
+  font-size: 0.98rem;
+  line-height: 1.3;
+}
+
+tbody tr:nth-child(odd) {
+  background: color-mix(in srgb, var(--bar) 60%, transparent);
+}
+
+tbody th,
+tbody td {
+  padding: 0.42rem 0.6rem;
+}
+
+th {
+  white-space: nowrap;
+  text-align: left;
+  font-weight: 500;
+}
+
+td {
+  text-align: right;
+  white-space: nowrap;
+}
+
+tbody th i {
+  display: inline-block;
+  width: 0.7rem;
+  height: 0.7rem;
+  margin-right: 0.6rem;
+}
+
+tbody th i.hole {
+  border: 1.5px solid var(--ink-soft);
+  border-radius: 50%;
+}
+
+.none {
+  color: var(--ink-soft);
+}
+
+.none i {
+  opacity: 0.45;
+}
+
+.at {
+  color: var(--ink-soft);
+}
+
+.gross {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 1rem;
+  max-width: none;
+  padding: 0.8rem 0.6rem 0;
+  font-weight: 650;
+}
+
+output {
+  font-family: var(--display);
+  font-variant-numeric: normal;
+  font-size: clamp(1.9rem, 3.2vw, 2.6rem);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1;
+}
+
+.why {
+  min-height: 2.9em;
+  margin-top: 0.8rem;
+  padding: 0 0.6rem;
+  font-size: 0.98rem;
+  line-height: 1.45;
+}
+
+.presets {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 0.9rem;
+}
+
+.presets button {
+  min-height: 2.6rem;
+  padding: 0.35rem 0.95rem;
+  border: 1.5px solid var(--line);
+  border-radius: 3px;
+  background: transparent;
+  font-size: 0.92rem;
+  font-weight: 550;
+  transition: border-color 0.15s;
+}
+
+.presets button:hover {
+  border-color: var(--ink);
+}
+
+.presets .api {
+  border-color: var(--violet);
+}
+
+.check {
+  margin-top: 0.8rem;
+  font-size: 0.95rem;
+  font-weight: 550;
+  color: var(--teal);
+}
+
+.check.failed {
+  color: var(--rose);
+}
+
+.small {
+  margin-top: 0.9rem;
+  font-size: 0.85rem;
+  line-height: 1.45;
+}
+
+@media (max-width: 30rem) {
+  tbody th,
+  tbody td {
+    padding-inline: 0.45rem;
+  }
+  .at {
+    display: none;
+  }
+  .chart {
+    --chart: 10rem;
+  }
+}
+
+@media (max-width: 22rem) {
+  table {
+    font-size: 0.86rem;
+  }
+}

@@ -1,0 +1,128 @@
+header {
+  padding-block: clamp(3rem, 7vw, 6.5rem) clamp(3.5rem, 7vw, 6rem);
+}
+
+h1 {
+  max-width: 13em;
+  font-size: clamp(2.7rem, 7.4vw, 6.8rem);
+  letter-spacing: -0.035em;
+  line-height: 0.98;
+}
+
+dl {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem clamp(2rem, 5vw, 5rem);
+  margin-top: clamp(2rem, 4vw, 3.2rem);
+  padding-top: 1.2rem;
+  border-top: 1.5px solid var(--ink);
+}
+
+dt {
+  color: var(--ink-soft);
+  font-size: 0.95rem;
+}
+
+dd {
+  font-weight: 600;
+}
+
+.context {
+  max-width: 38em;
+  margin-top: clamp(2rem, 4vw, 3.4rem);
+  font-size: clamp(1.25rem, 2vw, 1.6rem);
+  line-height: 1.45;
+}
+
+.body {
+  padding-block: clamp(3.5rem, 7vw, 6rem) var(--section);
+}
+
+header + .body {
+  padding-top: 0;
+}
+
+.built {
+  margin-top: 2rem;
+}
+
+.built li {
+  display: grid;
+  grid-template-columns: minmax(0, 0.62fr) minmax(0, 1fr);
+  gap: 0.4rem clamp(1.5rem, 5vw, 5rem);
+  align-items: baseline;
+  padding: 1.3rem 1.4rem;
+}
+
+.built li:nth-child(odd) {
+  background: var(--bar);
+}
+
+.built h3 {
+  font-size: clamp(1.25rem, 1.8vw, 1.55rem);
+}
+
+.side {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: clamp(2.5rem, 6vw, 6rem);
+  align-items: center;
+  margin-top: clamp(3.5rem, 7vw, 6rem);
+}
+
+.side.single {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.notes {
+  display: grid;
+  gap: 2.2rem;
+}
+
+.single .notes {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 2rem clamp(2rem, 6vw, 6rem);
+}
+
+.notes p {
+  margin-top: 0.7rem;
+}
+
+.next {
+  display: block;
+  background: var(--bar);
+  text-decoration: none;
+  transition: background 0.2s, color 0.2s;
+}
+
+.next .wrap {
+  display: grid;
+  gap: 0.6rem;
+  padding-block: clamp(2.5rem, 5vw, 4.5rem);
+}
+
+.next strong {
+  font-family: var(--display);
+  font-size: clamp(1.9rem, 4.4vw, 3.6rem);
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  line-height: 1.05;
+}
+
+.next:hover {
+  background: var(--ink);
+  color: var(--page);
+}
+
+@media (max-width: 48rem) {
+  .built li,
+  .side,
+  .single .notes {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .built li {
+    margin-inline: calc(var(--gutter) * -1);
+    padding-inline: var(--gutter);
+  }
+}

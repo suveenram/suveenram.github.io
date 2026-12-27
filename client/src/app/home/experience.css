@@ -1,0 +1,105 @@
+.tint {
+  background: var(--bar);
+}
+
+.grid {
+  display: grid;
+  gap: clamp(2.5rem, 5vw, 4.5rem);
+}
+
+article {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.7fr);
+  gap: 1.2rem clamp(2rem, 6vw, 6rem);
+  padding-block: clamp(1.8rem, 3vw, 2.8rem);
+  border-top: 1.5px solid var(--ink);
+}
+
+header p {
+  margin-top: 0.5rem;
+}
+
+header p + p {
+  margin-top: 0.1rem;
+}
+
+.points {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.points li {
+  max-width: 62ch;
+}
+
+.projects {
+  margin-top: 1.4rem;
+  font-weight: 550;
+}
+
+.learned {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  gap: clamp(2rem, 6vw, 6rem);
+  align-items: center;
+}
+
+.certificate {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-height: clamp(17rem, 26vw, 22rem);
+  padding: 3.2rem;
+  background: var(--sheet);
+  box-shadow: var(--shadow);
+  text-align: center;
+}
+
+.certificate svg {
+  position: absolute;
+  inset: 0.6rem;
+  width: calc(100% - 1.2rem);
+  height: calc(100% - 1.2rem);
+}
+
+.certificate path {
+  fill: none;
+  stroke: var(--teal);
+  stroke-width: 0.8;
+  opacity: 0.75;
+}
+
+.certificate path:nth-child(even) {
+  stroke: var(--violet);
+}
+
+.certificate h3 {
+  max-width: 14em;
+  margin-block: 0.7rem;
+  font-size: clamp(1.6rem, 2.7vw, 2.3rem);
+}
+
+.education {
+  display: grid;
+  gap: 1.5rem;
+}
+
+h4 {
+  margin: 0;
+  font-size: 1.1rem;
+  font-weight: 700;
+  line-height: 1.35;
+}
+
+@media (max-width: 56rem) {
+  article,
+  .learned {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 30rem) {
+  .certificate {
+    padding: 2.8rem 2.2rem;
+  }
+}

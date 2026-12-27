@@ -1,0 +1,258 @@
+@import '@fontsource-variable/archivo/wdth.css';
+@import '@fontsource-variable/besley/wght.css';
+
+/*
+  The look comes from payroll stationery: pale green-bar printer paper, torn
+  perforations, and the fine woven line patterns printed on checks.
+
+  Three inks carry meaning everywhere on the site:
+    --teal    normal pay
+    --violet  time and a half
+    --rose    double time
+*/
+:root {
+  color-scheme: light;
+  --page: #edf3ec;
+  --bar: #dbe8da;
+  --sheet: #ffffff;
+  --sheet-bar: #ecf4eb;
+  --ink: #1b2350;
+  --ink-soft: #4b557f;
+  --line: #b9c8bc;
+  --block: #1b2350;
+  --block-ink: #eef2ff;
+  --block-soft: #aeb9e6;
+  --block-line: #3b4580;
+  --teal: #0a7d74;
+  --violet: #6540c4;
+  --rose: #c92f6b;
+  --focus: #6540c4;
+  --shadow: 0 1px 0 rgb(27 35 80 / 0.12), 0 24px 48px -28px rgb(27 35 80 / 0.45);
+
+  --display: 'Besley Variable', 'Rockwell', Georgia, serif;
+  --text: 'Archivo Variable', 'Segoe UI', system-ui, sans-serif;
+
+  --gutter: clamp(1.25rem, 5vw, 5rem);
+  --section: clamp(5rem, 11vw, 9.5rem);
+}
+
+/* Dark mode is the same paper under ultraviolet light: the inks fluoresce. */
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --page: #171a42;
+  --bar: #1f2352;
+  --sheet: #22275c;
+  --sheet-bar: #2a306b;
+  --ink: #eef1ff;
+  --ink-soft: #b3bbe8;
+  --line: #434b8c;
+  --block: #0f1133;
+  --block-ink: #eef1ff;
+  --block-soft: #a5aee0;
+  --block-line: #353c78;
+  --teal: #43e6cb;
+  --violet: #b49bff;
+  --rose: #ff7fb0;
+  --focus: #43e6cb;
+  --shadow: 0 0 0 1px rgb(180 155 255 / 0.14), 0 30px 60px -30px rgb(0 0 0 / 0.7);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-padding-top: 5.5rem;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--page);
+  color: var(--ink);
+  font-family: var(--text);
+  font-size: 1.0625rem;
+  line-height: 1.6;
+  font-optical-sizing: auto;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--display);
+  font-weight: 700;
+  line-height: 1.04;
+  letter-spacing: -0.022em;
+  text-wrap: balance;
+  margin: 0;
+}
+
+h2 {
+  font-size: clamp(2.1rem, 4.6vw, 3.75rem);
+}
+
+h3 {
+  font-size: clamp(1.35rem, 2vw, 1.75rem);
+  line-height: 1.15;
+}
+
+p {
+  margin: 0;
+  max-width: 62ch;
+  text-wrap: pretty;
+}
+
+ul,
+ol,
+dl,
+dd {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+a {
+  color: inherit;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.22em;
+}
+
+a:hover {
+  text-decoration-thickness: 2px;
+}
+
+button,
+input,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+::selection {
+  background: var(--violet);
+  color: var(--sheet);
+}
+
+.wrap {
+  width: 100%;
+  max-width: 92rem;
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+.section {
+  padding-block: var(--section);
+}
+
+.soft {
+  color: var(--ink-soft);
+}
+
+.num {
+  font-variant-numeric: tabular-nums lining-nums;
+}
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  min-height: 3.25rem;
+  padding: 0.6rem 1.5rem;
+  border: 1.5px solid var(--ink);
+  border-radius: 3px;
+  background: var(--ink);
+  color: var(--page);
+  font-weight: 650;
+  font-stretch: 108%;
+  text-decoration: none;
+  transition: background 0.15s, color 0.15s;
+}
+
+.button:hover {
+  background: var(--violet);
+  border-color: var(--violet);
+  color: var(--sheet);
+}
+
+.button.quiet {
+  background: transparent;
+  color: var(--ink);
+}
+
+.button.quiet:hover {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: var(--page);
+}
+
+.button[disabled] {
+  opacity: 0.55;
+  cursor: progress;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* A sheet of paper torn along its left edge. */
+.torn {
+  --hole: 5px;
+  --pitch: 15px;
+  background: var(--sheet);
+  mask:
+    radial-gradient(circle at 0 50%, transparent var(--hole), #000 calc(var(--hole) + 0.6px)) 0 0 /
+      100% var(--pitch) repeat-y;
+}
+
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 0.22s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after,
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation-duration: 0.01ms !important;
+    animation-delay: 0s !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+@media print {
+  :root,
+  :root[data-theme='dark'] {
+    --page: #fff;
+    --ink: #000;
+    --ink-soft: #333;
+    --line: #999;
+    --bar: #fff;
+  }
+
+  body {
+    font-size: 10pt;
+    line-height: 1.4;
+  }
+}

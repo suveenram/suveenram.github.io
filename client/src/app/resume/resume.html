@@ -1,0 +1,93 @@
+<div class="wrap layout">
+  <aside>
+    <h2>Take a copy</h2>
+    @for (file of data.profile.resumes; track file.file) {
+      <a class="file" [href]="file.file" download>
+        <strong>{{ file.label }}</strong>
+        <span class="soft">{{ file.detail }}</span>
+      </a>
+    }
+  </aside>
+
+  <article class="torn">
+    <header>
+      <h1>{{ data.profile.name }}</h1>
+      <p>{{ data.profile.role }}</p>
+      <ul>
+        <li>{{ data.profile.location }}</li>
+        <li><a [href]="'mailto:' + data.profile.email">{{ data.profile.email }}</a></li>
+        <li><a [href]="data.profile.linkedin">linkedin.com/in/suveenram</a></li>
+        <li><a [href]="data.profile.github">github.com/suveenram</a></li>
+      </ul>
+    </header>
+
+    <section>
+      <h2>Summary</h2>
+      <p>{{ data.profile.summary }}</p>
+    </section>
+
+    <section>
+      <h2>Experience</h2>
+      @for (job of jobs; track job.company) {
+        <div class="job">
+          <h3>{{ job.role }}</h3>
+          <p class="where num">{{ job.company }}, {{ job.location }}. {{ job.from }} to {{ job.to }}</p>
+          <ul class="points">
+            @for (point of job.points; track point) {
+              <li>{{ point }}</li>
+            }
+          </ul>
+          @for (p of job.projects; track p.slug) {
+            <div class="project">
+              <h4>{{ p.title }}</h4>
+              <p>{{ p.short }}</p>
+              <ul class="points">
+                @for (b of p.built; track b.title) {
+                  <li>{{ b.title }}: {{ b.text }}</li>
+                }
+              </ul>
+              <p class="soft">{{ p.stack.join(', ') }}</p>
+            </div>
+          }
+          @if ($first) {
+            @for (m of data.moreWork; track m.slug) {
+              <div class="project">
+                <h4>{{ m.title }}</h4>
+                <p>{{ m.text }}</p>
+                <p class="soft">{{ m.stack.join(', ') }}</p>
+              </div>
+            }
+          }
+        </div>
+      }
+    </section>
+
+    <section>
+      <h2>Skills</h2>
+      <dl>
+        @for (g of data.skills; track g.group) {
+          <div>
+            <dt>{{ g.group }}</dt>
+            <dd>
+              @for (i of g.items; track i.name; let last = $last) {
+                {{ i.name }}{{ last ? '' : ', ' }}
+              }
+            </dd>
+          </div>
+        }
+      </dl>
+    </section>
+
+    <section>
+      <h2>Certification and education</h2>
+      <ul class="learned">
+        @for (c of data.certifications; track c.name) {
+          <li><b>{{ c.name }}</b><br />{{ c.issuer }}</li>
+        }
+        @for (e of data.education; track e.name) {
+          <li class="num"><b>{{ e.name }}</b><br />{{ e.place }}. {{ e.years }}, {{ e.result }}</li>
+        }
+      </ul>
+    </section>
+  </article>
+</div>

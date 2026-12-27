@@ -1,0 +1,75 @@
+@if (project(); as p) {
+  <article>
+    <header class="wrap">
+      <h1>{{ p.title }}</h1>
+      <dl>
+        <div>
+          <dt>For</dt>
+          <dd>{{ p.client }}</dd>
+        </div>
+        @if (p.period) {
+          <div>
+            <dt>When</dt>
+            <dd class="num">{{ p.period }}</dd>
+          </div>
+        }
+        @if (p.status) {
+          <div>
+            <dt>Status</dt>
+            <dd>{{ p.status }}</dd>
+          </div>
+        }
+      </dl>
+      <p class="context">{{ p.context }}</p>
+    </header>
+
+    @if (p.slug === 'us-payroll-platform') {
+      <app-pay-run [embedded]="true" />
+    }
+    @if (p.slug === 'invoice-automation') {
+      <div class="wrap"><app-invoice-match /></div>
+    }
+
+    <div class="wrap body">
+      <h2>What I built</h2>
+      <ul class="built">
+        @for (item of p.built; track item.title) {
+          <li>
+            <h3>{{ item.title }}</h3>
+            <p>{{ item.text }}</p>
+          </li>
+        }
+      </ul>
+
+      <div class="side" [class.single]="wide()">
+        @switch (p.slug) {
+          @case ('talentpilot') {
+            <app-agent-run />
+          }
+          @case ('budget-sellout-reporting') {
+            <app-load-time />
+          }
+        }
+        <div class="notes">
+          <section>
+            <h3>How I worked</h3>
+            <p>{{ p.howWeWorked }}</p>
+          </section>
+          <section>
+            <h3>Built with</h3>
+            <p>{{ p.stack.join(', ') }}</p>
+          </section>
+        </div>
+      </div>
+    </div>
+
+    <a class="next" [routerLink]="['/work', next().slug]">
+      <span class="wrap">
+        <span>Next project</span>
+        <strong>{{ next().title }}</strong>
+      </span>
+    </a>
+  </article>
+} @else {
+  <app-not-found />
+}

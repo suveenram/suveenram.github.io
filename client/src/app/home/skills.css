@@ -1,0 +1,80 @@
+h2 {
+  max-width: 14em;
+}
+
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 2rem;
+}
+
+.filters button {
+  min-height: 2.75rem;
+  padding: 0.35rem 1.05rem;
+  border: 1.5px solid var(--line);
+  border-radius: 3px;
+  background: none;
+  font-weight: 550;
+  transition: border-color 0.15s, background 0.15s, color 0.15s;
+}
+
+.filters button:hover {
+  border-color: var(--ink);
+}
+
+.filters button[aria-pressed='true'] {
+  border-color: var(--ink);
+  background: var(--ink);
+  color: var(--page);
+}
+
+dl {
+  margin-top: clamp(2rem, 4vw, 3.2rem);
+}
+
+dl > div {
+  display: grid;
+  grid-template-columns: minmax(0, 0.34fr) minmax(0, 1fr);
+  gap: 0.3rem 2rem;
+  align-items: baseline;
+  padding: 1rem 1.4rem;
+}
+
+dl > div:nth-child(odd) {
+  background: var(--bar);
+}
+
+dt {
+  color: var(--ink-soft);
+}
+
+dd {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.15rem 1.7rem;
+}
+
+dd span {
+  font-size: clamp(1.15rem, 1.65vw, 1.45rem);
+  font-weight: 650;
+  font-stretch: 96%;
+  letter-spacing: -0.01em;
+  line-height: 1.45;
+  transition: opacity 0.2s;
+}
+
+dd .off {
+  opacity: 0.2;
+}
+
+@media (max-width: 48rem) {
+  dl {
+    margin-inline: calc(var(--gutter) * -1);
+  }
+
+  dl > div {
+    grid-template-columns: minmax(0, 1fr);
+    padding-inline: var(--gutter);
+  }
+}

@@ -1,0 +1,64 @@
+<div class="cases" role="group" aria-label="Choose what happens to the invoice">
+  @for (c of cases; track c.id) {
+    <button type="button" [attr.aria-pressed]="chosen() === c.id" (click)="choose(c.id)">{{ c.name }}</button>
+  }
+</div>
+
+<div class="spread" [class.stopped]="stopped()">
+  <div class="row head">
+    <div>
+      <h4>Invoice 2048</h4>
+      <p class="soft">PDF by email, in Danish. Sample data</p>
+    </div>
+    <div>
+      <h4>{{ draft().title }}</h4>
+      <p class="soft">{{ draft().vendor }}</p>
+    </div>
+  </div>
+
+  <ol>
+    @for (row of rows(); track chosen() + row.original; let i = $index) {
+      <li class="row" [style.--i]="i">
+        <div class="line">
+          <p>
+            <b lang="da">{{ row.original }}</b>
+            <span class="soft">{{ row.english }}</span>
+          </p>
+          <span class="num">{{ row.amount | number: '1.2-2' }}</span>
+        </div>
+        <div class="booked">
+          @if (!stopped()) {
+            <p>
+              <b class="num">{{ row.account }}</b>
+              <span><i [class]="row.ink"></i>{{ row.text }}</span>
+            </p>
+          }
+        </div>
+      </li>
+    }
+  </ol>
+
+  <div class="row foot num">
+    <div class="line"><b>Net in DKK</b><b>{{ net | number: '1.2-2' }}</b></div>
+    <div class="line">
+      @if (stopped()) {
+        <span class="soft">Nothing to post</span>
+      } @else if (chosen() === 'nothing') {
+        <span class="soft">Waiting for lines</span>
+      } @else {
+        <span>Same total as the invoice</span><b>{{ net | number: '1.2-2' }}</b>
+      }
+    </div>
+  </div>
+
+  @if (stopped()) {
+    <p class="stamp" aria-hidden="true">Already booked</p>
+  }
+</div>
+
+<div class="mail">
+  <p aria-live="polite"><b>Email to the approver</b> {{ mail() }}</p>
+  @if (chosen() === 'new-line') {
+    <button type="button" (click)="correct()">Correct the account and post</button>
+  }
+</div>

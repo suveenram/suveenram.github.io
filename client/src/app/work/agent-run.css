@@ -1,0 +1,138 @@
+:host {
+  display: block;
+}
+
+.sheet {
+  background: var(--sheet);
+  box-shadow: var(--shadow);
+  padding: clamp(1.3rem, 2.6vw, 2.1rem);
+}
+
+.head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  font-size: 0.92rem;
+}
+
+h4 {
+  margin: 0;
+  font-size: 1.1rem;
+  font-weight: 700;
+  font-stretch: 112%;
+}
+
+ol {
+  position: relative;
+  margin-top: 1.3rem;
+}
+
+ol::before {
+  content: '';
+  position: absolute;
+  left: 0.5rem;
+  top: 0.7rem;
+  bottom: 1.6rem;
+  width: 2px;
+  background: var(--line);
+}
+
+li {
+  position: relative;
+  display: grid;
+  grid-template-columns: 2.1rem 1fr;
+  padding-bottom: 1rem;
+  line-height: 1.4;
+}
+
+li b {
+  display: block;
+  font-weight: 650;
+}
+
+li div > span {
+  font-size: 0.95rem;
+}
+
+.dot {
+  width: 1.1rem;
+  height: 1.1rem;
+  margin-top: 0.15rem;
+  border: 2px solid var(--line);
+  border-radius: 50%;
+  background: var(--sheet);
+  transition: background 0.25s, border-color 0.25s;
+}
+
+.done .dot {
+  border-color: var(--teal);
+  background: var(--teal);
+}
+
+.now .dot {
+  border-color: var(--violet);
+  animation: pulse 0.85s ease-in-out infinite alternate;
+}
+
+@keyframes pulse {
+  to {
+    background: var(--violet);
+  }
+}
+
+.scores {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.3rem;
+  padding-left: 2.1rem;
+  font-size: 0.92rem;
+}
+
+.scores div {
+  display: grid;
+  grid-template-columns: 6.2rem 1fr 2rem;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.scores i {
+  height: 0.55rem;
+  background: linear-gradient(var(--teal), var(--teal)) 0 0 / calc(var(--score) * 1%) 100% no-repeat var(--sheet-bar);
+  transition: background-size 0.5s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.scores b {
+  text-align: right;
+}
+
+.human .dot {
+  border-radius: 2px;
+  rotate: 45deg;
+}
+
+.human {
+  min-height: 4.6rem;
+  padding-bottom: 0;
+}
+
+.human.done .dot {
+  border-color: var(--rose);
+  background: var(--rose);
+}
+
+.human.now .dot {
+  border-color: var(--rose);
+  animation: none;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.7rem;
+  margin-top: 0.8rem;
+}
+
+.actions .button {
+  min-height: 2.9rem;
+  padding-inline: 1.2rem;
+}

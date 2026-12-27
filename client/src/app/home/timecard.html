@@ -1,0 +1,129 @@
+<div class="lift">
+<div class="card torn">
+  <div class="top">
+    <div>
+      <h2>Work a week</h2>
+      <p class="soft">Drag the bars. California overtime sets the pay.</p>
+    </div>
+    <label class="rate num">
+      <span>Hourly rate</span>
+      <span class="field"
+        >$<input
+          type="number"
+          min="1"
+          max="500"
+          step="0.5"
+          inputmode="decimal"
+          [value]="rate().toFixed(2)"
+          (input)="setRate($event)"
+          (blur)="restoreRate($event)"
+      /></span>
+    </label>
+  </div>
+
+  <div class="chart" role="group" aria-label="Hours worked each day">
+    <span class="mark" style="--at: 8" aria-hidden="true"><b class="num">8 h</b></span>
+    <span class="mark" style="--at: 12" aria-hidden="true"><b class="num">12 h</b></span>
+
+    @for (name of days; track name; let i = $index) {
+      <div
+        class="column"
+        role="slider"
+        tabindex="0"
+        aria-orientation="vertical"
+        aria-valuemin="0"
+        [attr.aria-valuemax]="max"
+        [attr.aria-valuenow]="hours()[i]"
+        [attr.aria-valuetext]="hours()[i] + ' hours'"
+        [attr.aria-label]="name"
+        [class.active]="activeDay() === i"
+        (keydown)="onKey($event, i)"
+        (focus)="activeDay.set(i)"
+        (pointerdown)="onPointerDown($event, i)"
+        (pointermove)="onPointerMove($event, i)"
+        (click)="onTap($event, i)"
+      >
+        <span class="bar" [style.--h]="hours()[i]">
+          <i class="rose" [style.flex-grow]="pay().days[i].doubleTime"></i>
+          <i class="violet" [style.flex-grow]="pay().days[i].overtime"></i>
+          <i class="teal" [style.flex-grow]="pay().days[i].regular"></i>
+          <span class="handle"></span>
+        </span>
+      </div>
+    }
+  </div>
+
+  <div class="labels" aria-hidden="true">
+    @for (name of days; track name; let i = $index) {
+      <span [class.active]="activeDay() === i">
+        {{ name.slice(0, 3) }}
+        <b class="num">{{ hours()[i] }}</b>
+      </span>
+    }
+  </div>
+
+  <div class="meals" role="group" aria-label="Missed meal breaks">
+    @for (name of days; track name; let i = $index) {
+      <button
+        type="button"
+        [attr.aria-pressed]="missed().includes(i) && hours()[i] > 5"
+        [attr.aria-label]="name + ': missed meal break'"
+        [title]="name + ': missed meal break'"
+        [disabled]="hours()[i] <= 5"
+        (click)="toggleMeal(i)"
+      >
+        <span></span>
+      </button>
+    }
+  </div>
+  <p class="hint soft">Punch a hole for a missed meal break.</p>
+
+  <table class="num">
+    <thead class="sr-only">
+      <tr>
+        <th>Type of pay</th>
+        <th>Hours</th>
+        <th>Rate</th>
+        <th>Amount</th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (row of rows(); track row.label) {
+        <tr [class.none]="row.hours === 0">
+          <th scope="row"><i [class]="row.ink"></i>{{ row.label }}</th>
+          <td>{{ row.hours }} h</td>
+          <td class="at">at {{ row.rate | number: '1.2-2' }}</td>
+          <td>{{ row.amount | number: '1.2-2' }}</td>
+        </tr>
+      }
+    </tbody>
+  </table>
+
+  <p class="gross">
+    <span>Gross pay</span>
+    <output>${{ pay().grossPay | number: '1.2-2' }}</output>
+  </p>
+
+  <p class="why" aria-live="polite">{{ explanation() }}</p>
+
+  <div class="presets">
+    @for (preset of presets; track preset.name) {
+      <button type="button" (click)="usePreset(preset.hours)">{{ preset.name }}</button>
+    }
+    @if (api.available()) {
+      <button type="button" class="api" [disabled]="check().state === 'busy'" (click)="checkWithApi()">
+        Check with the .NET API
+      </button>
+    }
+  </div>
+  @if (check().text) {
+    <p class="check" [class.failed]="check().state === 'failed'" role="status">{{ check().text }}</p>
+  }
+
+  <p class="small soft">
+    A simplified demo of
+    <a href="https://www.dir.ca.gov/dlse/faq_overtime.htm" target="_blank" rel="noopener">California’s overtime rules</a>,
+    not payroll advice. The week runs Monday to Sunday.
+  </p>
+</div>
+</div>

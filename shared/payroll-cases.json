@@ -1,0 +1,20 @@
+[
+  { "name": "Standard 40-hour week", "input": { "hourlyRate": 28.00, "hours": [8, 8, 8, 8, 8, 0, 0], "missedMeals": [] },
+    "expected": { "regularHours": 40, "overtimeHours": 0, "doubleTimeHours": 0, "premiumHours": 0, "regularPay": 1120.00, "overtimePay": 0, "doubleTimePay": 0, "premiumPay": 0, "grossPay": 1120.00 } },
+  { "name": "One long day: overtime after 8, double time after 12", "input": { "hourlyRate": 28.00, "hours": [8, 8, 8, 8, 13, 0, 0], "missedMeals": [] },
+    "expected": { "regularHours": 40, "overtimeHours": 4, "doubleTimeHours": 1, "premiumHours": 0, "regularPay": 1120.00, "overtimePay": 168.00, "doubleTimePay": 56.00, "premiumPay": 0, "grossPay": 1344.00 } },
+  { "name": "Sixth day pushes past 40 regular hours", "input": { "hourlyRate": 20.00, "hours": [8, 8, 8, 8, 8, 6, 0], "missedMeals": [] },
+    "expected": { "regularHours": 40, "overtimeHours": 6, "doubleTimeHours": 0, "premiumHours": 0, "regularPay": 800.00, "overtimePay": 180.00, "doubleTimePay": 0, "premiumPay": 0, "grossPay": 980.00 } },
+  { "name": "Seventh consecutive day: 1.5x for the first 8, then 2x", "input": { "hourlyRate": 20.00, "hours": [6, 6, 6, 6, 6, 6, 10], "missedMeals": [] },
+    "expected": { "regularHours": 36, "overtimeHours": 8, "doubleTimeHours": 2, "premiumHours": 0, "regularPay": 720.00, "overtimePay": 240.00, "doubleTimePay": 80.00, "premiumPay": 0, "grossPay": 1040.00 } },
+  { "name": "Sunday work without a full seven days is a normal day", "input": { "hourlyRate": 20.00, "hours": [8, 8, 8, 0, 0, 0, 8], "missedMeals": [] },
+    "expected": { "regularHours": 32, "overtimeHours": 0, "doubleTimeHours": 0, "premiumHours": 0, "regularPay": 640.00, "overtimePay": 0, "doubleTimePay": 0, "premiumPay": 0, "grossPay": 640.00 } },
+  { "name": "Daily overtime does not count again towards the weekly 40", "input": { "hourlyRate": 25.00, "hours": [10, 10, 10, 10, 0, 0, 0], "missedMeals": [] },
+    "expected": { "regularHours": 32, "overtimeHours": 8, "doubleTimeHours": 0, "premiumHours": 0, "regularPay": 800.00, "overtimePay": 300.00, "doubleTimePay": 0, "premiumPay": 0, "grossPay": 1100.00 } },
+  { "name": "Missed meals: one extra hour per day, only on days over 5 hours", "input": { "hourlyRate": 28.00, "hours": [8, 5, 8, 8, 8, 0, 0], "missedMeals": [0, 1, 2, 5] },
+    "expected": { "regularHours": 37, "overtimeHours": 0, "doubleTimeHours": 0, "premiumHours": 2, "regularPay": 1036.00, "overtimePay": 0, "doubleTimePay": 0, "premiumPay": 56.00, "grossPay": 1092.00 } },
+  { "name": "Half hours and a rate with cents round to the nearest cent", "input": { "hourlyRate": 21.35, "hours": [8.5, 7.5, 9, 8, 12.5, 4.5, 0], "missedMeals": [4] },
+    "expected": { "regularHours": 40, "overtimeHours": 9.5, "doubleTimeHours": 0.5, "premiumHours": 1, "regularPay": 854.00, "overtimePay": 304.24, "doubleTimePay": 21.35, "premiumPay": 21.35, "grossPay": 1200.94 } },
+  { "name": "Nothing worked, nothing paid", "input": { "hourlyRate": 28.00, "hours": [0, 0, 0, 0, 0, 0, 0], "missedMeals": [] },
+    "expected": { "regularHours": 0, "overtimeHours": 0, "doubleTimeHours": 0, "premiumHours": 0, "regularPay": 0, "overtimePay": 0, "doubleTimePay": 0, "premiumPay": 0, "grossPay": 0 } }
+]

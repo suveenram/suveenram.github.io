@@ -1,0 +1,981 @@
+{
+  "profile": {
+    "name": "Suveen Ram",
+    "role": "Full stack .NET developer",
+    "location": "Chennai, India",
+    "email": "suveenram@gmail.com",
+    "phone": "",
+    "linkedin": "https://www.linkedin.com/in/suveenram",
+    "github": "https://github.com/suveenram",
+    "headline": "Suveen Ram writes the code behind people’s pay.",
+    "intro": "I’m a full stack .NET developer in Chennai. Since 2024 I’ve worked on a US payroll platform: California overtime, tax, deductions and ACH direct deposit. I also automate supplier invoices, and build reporting portals and AI agents.",
+    "summary": "Full stack .NET developer with more than three years of experience designing, building, deploying and supporting enterprise web applications in C#, ASP.NET Core MVC, ASP.NET Web API, Entity Framework Core and SQL Server. My strongest domain is US payroll and finance: California wage rules, federal and state tax, pre-tax and post-tax deductions, ACH payments and banking API integrations. I’m a Claude Certified Architect (Foundations) build generative and agentic AI solutions on .NET, and automate finance work with Power Automate, Azure AI and Dynamics 365 Business Central.",
+    "resumes": [
+      {
+        "label": "Detailed résumé",
+        "detail": "PDF, 3 pages",
+        "file": "files/Suveen_Ram_Full_Stack_DotNet_Developer_Resume.pdf"
+      },
+      {
+        "label": "One-page résumé",
+        "detail": "PDF, 1 page",
+        "file": "files/Suveen_Ram_DotNet_Developer_Resume_One_Page.pdf"
+      }
+    ]
+  },
+  "payRun": [
+    {
+      "id": "time",
+      "name": "Hours",
+      "title": "Hours come in from time cards",
+      "text": "Everything downstream depends on this step. If a shift is missing or edited late, the pay is wrong. I built the off-cycle module on top of employee time cards for exactly those cases.",
+      "sheet": {
+        "title": "Employee time card",
+        "rows": [
+          {
+            "label": "Monday",
+            "value": "8.00 h"
+          },
+          {
+            "label": "Tuesday",
+            "value": "8.00 h"
+          },
+          {
+            "label": "Wednesday",
+            "value": "10.50 h"
+          },
+          {
+            "label": "Thursday",
+            "value": "8.00 h"
+          },
+          {
+            "label": "Friday",
+            "value": "13.00 h"
+          }
+        ],
+        "note": "47.50 hours, ready for the wage rules"
+      }
+    },
+    {
+      "id": "gross",
+      "name": "Gross pay",
+      "title": "Wage rules turn hours into gross pay",
+      "text": "I engineered the California wage logic: daily and weekly overtime, meal and rest-break penalties, exempt and non-exempt classification, and minimum wage. The rules are applied dynamically because state mandates change.",
+      "sheet": {
+        "title": "California wage rules",
+        "rows": [
+          {
+            "label": "First 8 hours in a day",
+            "value": "1×"
+          },
+          {
+            "label": "Hours 9 to 12",
+            "value": "1.5×"
+          },
+          {
+            "label": "After 12 hours",
+            "value": "2×"
+          },
+          {
+            "label": "Over 40 regular hours in a week",
+            "value": "1.5×"
+          },
+          {
+            "label": "Missed meal or rest break",
+            "value": "+1 h pay"
+          }
+        ],
+        "note": "The time card at the top of this page runs on these rules"
+      }
+    },
+    {
+      "id": "deductions",
+      "name": "Deductions",
+      "title": "Deductions come off in the right order",
+      "text": "Some deductions reduce taxable pay and some don’t, so the order matters. I built the deduction management system for both kinds, in line with the California Labor Code.",
+      "sheet": {
+        "title": "Deduction setup",
+        "rows": [
+          {
+            "label": "401(k) contribution",
+            "value": "Before tax"
+          },
+          {
+            "label": "Health insurance",
+            "value": "Before tax"
+          },
+          {
+            "label": "Garnishment",
+            "value": "After tax"
+          },
+          {
+            "label": "Wage assignment",
+            "value": "After tax"
+          }
+        ],
+        "note": "Typical setup, shown as an example"
+      }
+    },
+    {
+      "id": "tax",
+      "name": "Tax",
+      "title": "Federal and state tax is calculated",
+      "text": "I implemented the tax management services, the database calculations for federal and state tax, and the payroll reports that go with them.",
+      "sheet": {
+        "title": "Tax lines on a California pay stub",
+        "rows": [
+          {
+            "label": "Federal income tax",
+            "value": "From Form W-4"
+          },
+          {
+            "label": "Social Security",
+            "value": "6.2%"
+          },
+          {
+            "label": "Medicare",
+            "value": "1.45%"
+          },
+          {
+            "label": "California income tax",
+            "value": "From Form DE 4"
+          },
+          {
+            "label": "California SDI",
+            "value": "State rate"
+          }
+        ],
+        "note": "Employee share"
+      }
+    },
+    {
+      "id": "approval",
+      "name": "Approval",
+      "title": "The right people approve it",
+      "text": "I designed the role-based access: authorization groups, permissions down to each tab on a screen, and a setup page where administrators manage it. Approval workflows and notifications move the run along.",
+      "sheet": {
+        "title": "Authorization group: Payroll clerk",
+        "rows": [
+          {
+            "label": "Time cards",
+            "value": "Edit"
+          },
+          {
+            "label": "Deductions",
+            "value": "Edit"
+          },
+          {
+            "label": "Direct deposit",
+            "value": "View"
+          },
+          {
+            "label": "Access setup",
+            "value": "Locked"
+          }
+        ],
+        "note": "Example group with tab-level permissions"
+      }
+    },
+    {
+      "id": "payment",
+      "name": "Payment",
+      "title": "ACH sends the money",
+      "text": "I developed the ACH payment workflows and direct deposit through a third-party banking API, with a tracked status for every transfer and token-based storage, so bank details stay protected.",
+      "sheet": {
+        "title": "Direct deposit status",
+        "rows": [
+          {
+            "label": "Employee 1042",
+            "value": "Completed"
+          },
+          {
+            "label": "Employee 1043",
+            "value": "Completed"
+          },
+          {
+            "label": "Employee 1057",
+            "value": "Returned"
+          },
+          {
+            "label": "Employee 1061",
+            "value": "Pending"
+          }
+        ],
+        "note": "Sample data. A returned transfer needs a person to act on it"
+      }
+    },
+    {
+      "id": "close",
+      "name": "Close",
+      "title": "The batch closes, or it doesn’t",
+      "text": "A batch can close only when every employee’s payment is final. Anyone missed goes through an off-cycle run, which recalculates the pay period and pays only the difference.",
+      "sheet": {
+        "title": "Close checklist",
+        "rows": [
+          {
+            "label": "Checks printed",
+            "value": "Done"
+          },
+          {
+            "label": "ACH transfers completed",
+            "value": "Done"
+          },
+          {
+            "label": "Voided or canceled employees settled",
+            "value": "Done"
+          },
+          {
+            "label": "Employees on hold",
+            "value": "None"
+          }
+        ],
+        "note": "Only then does the batch lock"
+      }
+    }
+  ],
+  "projects": [
+    {
+      "slug": "us-payroll-platform",
+      "title": "US payroll and HR platform",
+      "client": "US client, through Anantara Solutions",
+      "period": "2024 to present",
+      "status": "Live in production",
+      "short": "An enterprise payroll and HR application covering employee and client maintenance, payroll processing, tax, deductions and ACH payments, built to California and federal rules.",
+      "context": "Payroll has no room for “close enough”. The rules change by state, by day and by employee type, and the output is money landing in someone’s bank account. I work on this platform end to end, sharing one codebase with the client’s own developer.",
+      "built": [
+        {
+          "title": "California wage calculation",
+          "text": "Overtime, meal and rest-break penalties, exempt and non-exempt classification, and minimum wage, applied dynamically as state rules change."
+        },
+        {
+          "title": "Deduction management",
+          "text": "Pre-tax and post-tax deductions, including health insurance, 401(k) contributions, garnishments and wage assignments."
+        },
+        {
+          "title": "ACH and direct deposit",
+          "text": "Payment workflows with a third-party banking API, transaction tracking, and token-based storage of employee bank details."
+        },
+        {
+          "title": "Tax and reports",
+          "text": "Tax management services, federal and state tax calculation in the database, and payroll reports."
+        },
+        {
+          "title": "Off-cycle payroll",
+          "text": "A module built on employee time cards that lets the client run payroll outside the regular schedule and pay only what is still owed."
+        },
+        {
+          "title": "Role-based access",
+          "text": "Authorization groups with tab-level permissions, plus an access setup page for administrators."
+        },
+        {
+          "title": "APIs and background work",
+          "text": "Reusable REST endpoints, background processing services, approval workflows and automated notifications."
+        }
+      ],
+      "howWeWorked": "Two developers, one codebase. I manage Git branches and merges with the client’s in-house developer and ship releases to production through GitHub.",
+      "stack": [
+        "C#",
+        "ASP.NET Core MVC (.NET 8)",
+        "ASP.NET Web API",
+        "Entity Framework Core",
+        "LINQ",
+        "PostgreSQL",
+        "JavaScript",
+        "jQuery",
+        "Bootstrap",
+        "IIS",
+        "Git",
+        "GitHub"
+      ]
+    },
+    {
+      "slug": "invoice-automation",
+      "title": "Purchase invoice automation",
+      "client": "Client project, through Anantara Solutions",
+      "period": "2026",
+      "status": "Working in a Business Central sandbox, production rollout in preparation",
+      "short": "Supplier invoices arrive by email, often in another language. The flows read each PDF with Azure AI, translate it, match every line and create a draft purchase invoice in Business Central. A person approves it.",
+      "context": "Typing supplier invoices into an ERP is slow, and a wrong account is easy to miss. There was one firm limit: nothing could be installed in Business Central. So everything runs on Power Automate, SharePoint and Azure AI services.",
+      "built": [
+        {
+          "title": "Reading and translating",
+          "text": "Azure AI Document Intelligence reads the vendor, lines, VAT and totals from each PDF. Azure AI Translator turns the line descriptions into English."
+        },
+        {
+          "title": "Line matching in a fixed order",
+          "text": "Item number first, then the same text on a past invoice, the item name, a similar past line, the vendor’s usual account, a related account, and last a default account. The first match wins."
+        },
+        {
+          "title": "Corrections that stick",
+          "text": "When someone corrects an account and posts the invoice, the next invoice with the same line uses that correction."
+        },
+        {
+          "title": "Drafts only",
+          "text": "The flows create open purchase invoices and email the approver with the original PDF. Nothing is posted until a person does it."
+        },
+        {
+          "title": "Duplicates and exceptions",
+          "text": "An invoice sent twice, a blocked vendor, a missing currency or a credit note is stopped, and the approver gets the reason by email."
+        },
+        {
+          "title": "Recovery",
+          "text": "If Business Central is slow or down, the invoice waits and is tried again without being created twice. One unreadable PDF doesn’t hold up the others."
+        },
+        {
+          "title": "Settings instead of code",
+          "text": "Mailbox, company, approvers and accounts are settings, and a check flow lists anything that is missing. That makes the solution reusable for another company."
+        }
+      ],
+      "howWeWorked": "Four flows share the work: one reads the invoices, one creates the drafts in sequence, one watches for stuck jobs and one checks the setup. I also prepared the effort estimate and the monthly running costs for the production phase.",
+      "stack": [
+        "Power Automate",
+        "Dynamics 365 Business Central",
+        "Azure AI Document Intelligence",
+        "Azure AI Translator",
+        "SharePoint",
+        "Outlook"
+      ]
+    },
+    {
+      "slug": "talentpilot",
+      "title": "TalentPilot, an AI recruitment agent",
+      "client": "Internal, Anantara Solutions",
+      "period": "2026",
+      "status": "Proof of concept, running on test data",
+      "short": "An agent that reads a job description, finds and ranks candidates, and drafts the offer. People make the final decision. Built for the company’s Agentic AI Competition.",
+      "context": "Recruiters spend much of their time searching and sorting before they ever speak to anyone. TalentPilot hands that part to an agent, shows how it reached each score, and keeps people in charge of the decision that matters.",
+      "built": [
+        {
+          "title": "An agent, not a chatbot",
+          "text": "One run plans the search, looks across several sources, merges duplicates, scores each profile and writes up its reasoning. Every step is recorded."
+        },
+        {
+          "title": "Résumé screening and matching",
+          "text": "Candidates are scored against the job’s skills, experience and location, with strengths and gaps in plain language."
+        },
+        {
+          "title": "Human approval",
+          "text": "The agent can draft an offer but can’t send one. It waits for the approvers."
+        },
+        {
+          "title": "Views by role",
+          "text": "Directors, HR managers, recruiters and hiring managers each see the screens and actions they need."
+        },
+        {
+          "title": "Live progress",
+          "text": "The page updates while the agent works, so a run is something you can watch."
+        }
+      ],
+      "howWeWorked": "I shared it with management for review through Visual Studio Dev Tunnels, so they could try it without a server being set up. I also contributed to other generative AI proofs of concept, including Oracle Fusion AI use-case analysis.",
+      "stack": [
+        "C#",
+        "ASP.NET Core MVC (.NET 10)",
+        "Entity Framework Core",
+        "SQL Server",
+        "ASP.NET Core Identity",
+        "SignalR",
+        "Claude (Anthropic)",
+        "OpenTelemetry",
+        "Bootstrap",
+        "Visual Studio Dev Tunnels"
+      ]
+    },
+    {
+      "slug": "budget-sellout-reporting",
+      "title": "Sell-out and budget reporting portal",
+      "client": "Client project, through Anantara Solutions",
+      "period": "",
+      "status": "",
+      "short": "Bulk upload for budget and sell-out data, with SSRS reports and single sign-on. Reports load 30% faster after I tuned the queries, indexes and stored procedures.",
+      "context": "The client compares what they planned to sell with what actually sold. That means large files going in, reliable reports coming out, and a sign-in that doesn’t ask twice.",
+      "built": [
+        {
+          "title": "Bulk upload",
+          "text": "File validation and parsing, with records processed and stored through SQL Server stored procedures."
+        },
+        {
+          "title": "Parameterized SSRS reports",
+          "text": "Budget against sell-out, with filtering pushed down into stored procedures so less data travels."
+        },
+        {
+          "title": "Faster reports",
+          "text": "Report load time cut by 30% through query, index and stored procedure tuning."
+        },
+        {
+          "title": "Single sign-on",
+          "text": "Okta with OpenID Connect and Azure Active Directory, including token validation, secure sessions and token expiry."
+        },
+        {
+          "title": "No second login for reports",
+          "text": "IIS authentication and authorization configured so users open SSRS reports without signing in again."
+        }
+      ],
+      "howWeWorked": "I designed the tables and relationships as well as the application. The speed gain came from the database: the queries, the indexes and the stored procedures.",
+      "stack": [
+        "C#",
+        "ASP.NET Web Forms",
+        "ADO.NET",
+        "SQL Server",
+        "SSRS",
+        "Okta (OpenID Connect)",
+        "Azure Active Directory",
+        "JavaScript",
+        "jQuery",
+        "HTML5",
+        "CSS3",
+        "IIS"
+      ]
+    },
+    {
+      "slug": "investment-research-platform",
+      "title": "Investment research platform",
+      "client": "Client project, through Honey Cone Corp",
+      "period": "2023 to 2024",
+      "status": "",
+      "short": "A research and advisory platform for stocks and mutual funds, covering NASDAQ and Asian markets. I worked across the interface, the API and the database.",
+      "context": "A registered investment advisory needed a web platform for its stock recommendations, mutual fund and wealth insights, and portfolio tools. Investors act on these numbers, so accuracy came first.",
+      "built": [
+        {
+          "title": "Features across the stack",
+          "text": "User interface, Web API and database layers in C#, ASP.NET MVC, ASP.NET Core MVC, Entity Framework and SQL Server."
+        },
+        {
+          "title": "Responsive, data-driven pages",
+          "text": "Database-driven interfaces with HTML5, CSS3, JavaScript, jQuery and Bootstrap."
+        },
+        {
+          "title": "Cleaner data",
+          "text": "Client-side validation and business logic that improved data accuracy across the research workflows."
+        },
+        {
+          "title": "Permanent fixes",
+          "text": "Investigated defects, found the root cause and fixed it once."
+        },
+        {
+          "title": "Refactoring",
+          "text": "Reworked existing .NET code for speed, readability and easier maintenance."
+        }
+      ],
+      "howWeWorked": "Agile sprints with Jira and Git. Features were delivered ahead of schedule.",
+      "stack": [
+        "C#",
+        ".NET Core",
+        ".NET Framework",
+        "ASP.NET MVC",
+        "ASP.NET Web API",
+        "Entity Framework",
+        "LINQ",
+        "SQL Server",
+        "JavaScript",
+        "jQuery",
+        "HTML5",
+        "CSS3",
+        "Bootstrap",
+        "Git",
+        "Jira"
+      ]
+    }
+  ],
+  "moreWork": [
+    {
+      "slug": "cms-websites",
+      "title": "Business websites on Dynamicweb Swift",
+      "text": "Developed and maintained client websites on the Dynamicweb Swift CMS, including IIS deployment, production troubleshooting and performance.",
+      "stack": [
+        "Dynamicweb Swift",
+        ".NET",
+        "HTML5",
+        "CSS3",
+        "JavaScript",
+        "IIS"
+      ]
+    },
+    {
+      "slug": "automation-erp",
+      "title": "Process automation and ERP data",
+      "text": "Replaced manual steps with Power Apps, Power Automate and SharePoint flows. Worked on Dynamics 365 Business Central in AL and on data workflows in Google BigQuery.",
+      "stack": [
+        "Power Apps",
+        "Power Automate",
+        "SharePoint",
+        "Dynamics 365 Business Central",
+        "AL",
+        "Google BigQuery"
+      ]
+    }
+  ],
+  "sideProjects": [
+    {
+      "title": "Excel Mapper",
+      "text": "Upload two Excel files, match their columns automatically or by hand, and download the result in the order you need.",
+      "stack": [
+        "React",
+        "Node.js",
+        "Express"
+      ],
+      "url": "https://github.com/suveenram/excel-mapper"
+    },
+    {
+      "title": "Stock Analytics AI",
+      "text": "A prototype research app for Indian and US stocks with a beginner mode and a pro mode. It runs on sample data.",
+      "stack": [
+        "Next.js",
+        "FastAPI",
+        "Python"
+      ],
+      "url": "https://github.com/suveenram/Stock_AnalyicsAI"
+    }
+  ],
+  "experience": [
+    {
+      "role": "Associate, Full Stack .NET Developer",
+      "company": "Anantara Solutions Pvt Ltd",
+      "location": "Chennai",
+      "from": "July 2024",
+      "to": "Present",
+      "points": [
+        "Own client work from requirements through design, development, testing, IIS deployment and production support.",
+        "Build and maintain features in C#, ASP.NET Core MVC, Web API, Entity Framework Core and SQL.",
+        "Write and tune complex queries, stored procedures and financial reports.",
+        "Automate finance and back-office work with Power Automate, Azure AI and Dynamics 365 Business Central.",
+        "Work directly with client stakeholders and developers to settle requirements, fix production issues and ship releases."
+      ],
+      "projects": [
+        "us-payroll-platform",
+        "invoice-automation",
+        "talentpilot",
+        "budget-sellout-reporting"
+      ]
+    },
+    {
+      "role": "Full Stack Developer",
+      "company": "Honey Cone Corp",
+      "location": "Chennai",
+      "from": "June 2023",
+      "to": "June 2024",
+      "points": [
+        "Built features across the interface, Web API and database of an investment research platform.",
+        "Investigated defects, found root causes and delivered permanent fixes.",
+        "Refactored existing .NET code for speed and readability.",
+        "Recognized for improving code quality and team collaboration."
+      ],
+      "projects": [
+        "investment-research-platform"
+      ]
+    }
+  ],
+  "skills": [
+    {
+      "group": "Languages",
+      "items": [
+        {
+          "name": "C#",
+          "usedIn": [
+            "us-payroll-platform",
+            "talentpilot",
+            "budget-sellout-reporting",
+            "investment-research-platform"
+          ]
+        },
+        {
+          "name": "T-SQL",
+          "usedIn": [
+            "budget-sellout-reporting",
+            "investment-research-platform"
+          ]
+        },
+        {
+          "name": "JavaScript",
+          "usedIn": [
+            "us-payroll-platform",
+            "budget-sellout-reporting",
+            "investment-research-platform",
+            "cms-websites"
+          ]
+        },
+        {
+          "name": "HTML5",
+          "usedIn": [
+            "budget-sellout-reporting",
+            "investment-research-platform",
+            "cms-websites"
+          ]
+        },
+        {
+          "name": "CSS3",
+          "usedIn": [
+            "budget-sellout-reporting",
+            "investment-research-platform",
+            "cms-websites"
+          ]
+        },
+        {
+          "name": "AL",
+          "usedIn": [
+            "automation-erp"
+          ]
+        }
+      ]
+    },
+    {
+      "group": ".NET",
+      "items": [
+        {
+          "name": "ASP.NET Core MVC",
+          "usedIn": [
+            "us-payroll-platform",
+            "talentpilot",
+            "investment-research-platform"
+          ]
+        },
+        {
+          "name": "ASP.NET Web API",
+          "usedIn": [
+            "us-payroll-platform",
+            "investment-research-platform"
+          ]
+        },
+        {
+          "name": "ASP.NET MVC",
+          "usedIn": [
+            "investment-research-platform"
+          ]
+        },
+        {
+          "name": "ASP.NET Web Forms",
+          "usedIn": [
+            "budget-sellout-reporting"
+          ]
+        },
+        {
+          "name": "Entity Framework Core",
+          "usedIn": [
+            "us-payroll-platform",
+            "talentpilot"
+          ]
+        },
+        {
+          "name": "Entity Framework 6",
+          "usedIn": [
+            "investment-research-platform"
+          ]
+        },
+        {
+          "name": "LINQ",
+          "usedIn": [
+            "us-payroll-platform",
+            "investment-research-platform"
+          ]
+        },
+        {
+          "name": "ADO.NET",
+          "usedIn": [
+            "budget-sellout-reporting"
+          ]
+        },
+        {
+          "name": "SignalR",
+          "usedIn": [
+            "talentpilot"
+          ]
+        },
+        {
+          "name": "Background services",
+          "usedIn": [
+            "us-payroll-platform"
+          ]
+        }
+      ]
+    },
+    {
+      "group": "Front end",
+      "items": [
+        {
+          "name": "jQuery",
+          "usedIn": [
+            "us-payroll-platform",
+            "budget-sellout-reporting",
+            "investment-research-platform"
+          ]
+        },
+        {
+          "name": "Bootstrap",
+          "usedIn": [
+            "us-payroll-platform",
+            "talentpilot",
+            "investment-research-platform"
+          ]
+        },
+        {
+          "name": "AJAX",
+          "usedIn": []
+        },
+        {
+          "name": "Telerik UI",
+          "usedIn": []
+        },
+        {
+          "name": "Responsive design",
+          "usedIn": [
+            "investment-research-platform"
+          ]
+        }
+      ]
+    },
+    {
+      "group": "Data and reports",
+      "items": [
+        {
+          "name": "SQL Server",
+          "usedIn": [
+            "talentpilot",
+            "budget-sellout-reporting",
+            "investment-research-platform"
+          ]
+        },
+        {
+          "name": "PostgreSQL",
+          "usedIn": [
+            "us-payroll-platform"
+          ]
+        },
+        {
+          "name": "Stored procedures",
+          "usedIn": [
+            "budget-sellout-reporting"
+          ]
+        },
+        {
+          "name": "Query and index tuning",
+          "usedIn": [
+            "budget-sellout-reporting"
+          ]
+        },
+        {
+          "name": "SSRS",
+          "usedIn": [
+            "budget-sellout-reporting"
+          ]
+        },
+        {
+          "name": "Google BigQuery",
+          "usedIn": [
+            "automation-erp"
+          ]
+        }
+      ]
+    },
+    {
+      "group": "Payroll and finance",
+      "items": [
+        {
+          "name": "California wage rules",
+          "usedIn": [
+            "us-payroll-platform"
+          ]
+        },
+        {
+          "name": "Federal and state tax",
+          "usedIn": [
+            "us-payroll-platform"
+          ]
+        },
+        {
+          "name": "ACH and direct deposit",
+          "usedIn": [
+            "us-payroll-platform"
+          ]
+        },
+        {
+          "name": "Banking APIs",
+          "usedIn": [
+            "us-payroll-platform"
+          ]
+        },
+        {
+          "name": "Accounts payable automation",
+          "usedIn": [
+            "invoice-automation"
+          ]
+        },
+        {
+          "name": "Approval workflows",
+          "usedIn": [
+            "us-payroll-platform",
+            "talentpilot",
+            "invoice-automation"
+          ]
+        }
+      ]
+    },
+    {
+      "group": "Security",
+      "items": [
+        {
+          "name": "Role-based access control",
+          "usedIn": [
+            "us-payroll-platform",
+            "talentpilot"
+          ]
+        },
+        {
+          "name": "Okta",
+          "usedIn": [
+            "budget-sellout-reporting"
+          ]
+        },
+        {
+          "name": "OpenID Connect",
+          "usedIn": [
+            "budget-sellout-reporting"
+          ]
+        },
+        {
+          "name": "Single sign-on",
+          "usedIn": [
+            "budget-sellout-reporting"
+          ]
+        },
+        {
+          "name": "Azure Active Directory",
+          "usedIn": [
+            "budget-sellout-reporting"
+          ]
+        }
+      ]
+    },
+    {
+      "group": "AI",
+      "items": [
+        {
+          "name": "Agentic AI",
+          "usedIn": [
+            "talentpilot"
+          ]
+        },
+        {
+          "name": "LLM integration",
+          "usedIn": [
+            "talentpilot"
+          ]
+        },
+        {
+          "name": "Prompt engineering",
+          "usedIn": [
+            "talentpilot"
+          ]
+        },
+        {
+          "name": "Claude",
+          "usedIn": [
+            "talentpilot"
+          ]
+        },
+        {
+          "name": "Azure AI Document Intelligence",
+          "usedIn": [
+            "invoice-automation"
+          ]
+        },
+        {
+          "name": "Azure AI Translator",
+          "usedIn": [
+            "invoice-automation"
+          ]
+        }
+      ]
+    },
+    {
+      "group": "Platforms and tools",
+      "items": [
+        {
+          "name": "IIS",
+          "usedIn": [
+            "us-payroll-platform",
+            "budget-sellout-reporting",
+            "cms-websites"
+          ]
+        },
+        {
+          "name": "Git and GitHub",
+          "usedIn": [
+            "us-payroll-platform",
+            "investment-research-platform"
+          ]
+        },
+        {
+          "name": "Jira",
+          "usedIn": [
+            "investment-research-platform"
+          ]
+        },
+        {
+          "name": "Visual Studio 2022",
+          "usedIn": [
+            "us-payroll-platform"
+          ]
+        },
+        {
+          "name": "Dynamicweb Swift",
+          "usedIn": [
+            "cms-websites"
+          ]
+        },
+        {
+          "name": "Power Apps",
+          "usedIn": [
+            "automation-erp"
+          ]
+        },
+        {
+          "name": "Power Automate",
+          "usedIn": [
+            "automation-erp",
+            "invoice-automation"
+          ]
+        },
+        {
+          "name": "SharePoint",
+          "usedIn": [
+            "automation-erp",
+            "invoice-automation"
+          ]
+        },
+        {
+          "name": "Dynamics 365 Business Central",
+          "usedIn": [
+            "automation-erp",
+            "invoice-automation"
+          ]
+        }
+      ]
+    }
+  ],
+  "certifications": [
+    {
+      "name": "Claude Certified Architect – Foundations",
+      "issuer": "Anthropic",
+      "url": ""
+    }
+  ],
+  "education": [
+    {
+      "name": "B.E., Electronics and Communication Engineering",
+      "place": "Panimalar Engineering College, Chennai",
+      "years": "2019 to 2023",
+      "result": "CGPA 8.67 out of 10"
+    },
+    {
+      "name": "Class XII, CBSE",
+      "place": "Velammal Vidyalaya",
+      "years": "2019",
+      "result": "81.2%"
+    },
+    {
+      "name": "Class X, CBSE",
+      "place": "Velammal Vidyalaya",
+      "years": "2017",
+      "result": "CGPA 9.8 out of 10"
+    }
+  ]
+}

@@ -1,0 +1,60 @@
+<div class="wrap section">
+  <article class="invoices">
+    <div class="intro">
+      <h2>{{ invoices.title }}</h2>
+      <div class="words">
+        <p class="lead">{{ invoices.short }}</p>
+        <p class="soft">{{ invoices.status }}.</p>
+      </div>
+    </div>
+    <app-invoice-match />
+    <a class="button quiet" [routerLink]="['/work', invoices.slug]">Read about the invoice project</a>
+  </article>
+
+  <article class="agent">
+    <div class="words">
+      <h2>{{ talentpilot.title }}</h2>
+      <p class="lead">{{ talentpilot.short }}</p>
+      <p class="soft">{{ talentpilot.status }}.</p>
+      <a class="button quiet" [routerLink]="['/work', talentpilot.slug]">Read about TalentPilot</a>
+    </div>
+    <app-agent-run />
+  </article>
+
+  <div class="pair">
+    <article>
+      <h2>{{ reporting.title }}</h2>
+      <p class="lead">{{ reporting.short }}</p>
+      <app-load-time />
+      <a class="button quiet" [routerLink]="['/work', reporting.slug]">Read about the portal</a>
+    </article>
+    <article>
+      <h2>{{ investment.title }}</h2>
+      <p class="lead">{{ investment.short }}</p>
+      <p class="soft">{{ investment.client }}, {{ investment.period }}. Built with {{ investment.stack.slice(0, 8).join(', ') }}.</p>
+      <a class="button quiet" [routerLink]="['/work', investment.slug]">Read about the platform</a>
+    </article>
+  </div>
+
+  <section class="ledger" aria-labelledby="more-work">
+    <h3 id="more-work">More work</h3>
+    <ul>
+      @for (item of more; track item.slug) {
+        <li>
+          <h4>{{ item.title }}</h4>
+          <p>{{ item.text }}</p>
+          <span class="soft">{{ item.stack.slice(0, 4).join(', ') }}</span>
+        </li>
+      }
+      @for (item of side; track item.title) {
+        <li>
+          <h4>
+            <a [href]="item.url" target="_blank" rel="noopener">{{ item.title }}</a>
+          </h4>
+          <p>{{ item.text }}</p>
+          <span class="soft">Personal project on GitHub. {{ item.stack.join(', ') }}</span>
+        </li>
+      }
+    </ul>
+  </section>
+</div>
